@@ -1,0 +1,15 @@
+# MATLAB/Simulink
+slprj/
+*.slxc
+*.autosave
+*.jma
+*.mldatx
+*.mex*
+
+# Gemini CLI
+.gemini/
+MEMORY.md
+
+# OS
+Thumbs.db
+.DS_Store
