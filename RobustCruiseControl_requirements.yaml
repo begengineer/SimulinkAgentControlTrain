@@ -1,0 +1,43 @@
+schema_version: "1.0"
+package: RobustCruiseControl
+
+requirements:
+  - id: REQ_RCC_001
+    summary: "The system shall filter the reference speed using a first-order lag transfer function with time constant Tc (5.0219)."
+    description: "Derived from RobustCruiseControl/ControllerAlgorithm/Input_Filter/PreFilter."
+    rationale: "Smooths reference speed changes to prevent sudden control force jumps and reduce mechanical stress."
+    asil: Unset
+    status: Draft
+    priority: Medium
+    keywords: [draft, auto-generated, control]
+    derived_from: null
+
+  - id: REQ_RCC_002
+    summary: "The controller shall calculate the speed error as the difference between the filtered reference speed and the actual speed."
+    description: "Derived from RobustCruiseControl/ControllerAlgorithm/Robust_PI_Core/Err."
+    rationale: "Establishes the control deviation required for the PI control law."
+    asil: Unset
+    status: Draft
+    priority: High
+    keywords: [draft, auto-generated, control]
+    derived_from: null
+
+  - id: REQ_RCC_003
+    summary: "While the cruise control is active, the controller shall compute a control force proportional to the speed error with gain Kp_new (697.0883) and its integral with gain Ki_new (138.8095)."
+    description: "Derived from RobustCruiseControl/ControllerAlgorithm/Robust_PI_Core/Pid."
+    rationale: "Maintains the vehicle at the target speed by responding to both instantaneous error and accumulated error over time."
+    asil: Unset
+    status: Draft
+    priority: High
+    keywords: [draft, auto-generated, control]
+    derived_from: REQ_RCC_002
+
+  - id: REQ_RCC_004
+    summary: "If the calculated control force exceeds Fmax (4000) or falls below Fmin (-3000), then the system shall clamp the output force to the respective limit."
+    description: "Derived from RobustCruiseControl/ControllerAlgorithm/Output_Conditioning/Lim."
+    rationale: "Protects the vehicle actuators from exceeding physical force limits and ensures stable operation."
+    asil: Unset
+    status: Draft
+    priority: High
+    keywords: [draft, auto-generated, safety]
+    derived_from: REQ_RCC_003

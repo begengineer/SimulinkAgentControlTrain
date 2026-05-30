@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ea-server": {
+      "command": "C:\\Program Files\\SparxSystems Japan\\EA\\MCP_Server\\MCP3.exe",
+      "args": [
+        "-enableEdit"
+      ],
+      "trust": true
+    }
+  }
+}
